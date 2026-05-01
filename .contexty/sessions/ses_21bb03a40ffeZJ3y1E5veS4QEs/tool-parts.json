@@ -1,0 +1,56 @@
+{
+  "parts": [
+    {
+      "type": "tool",
+      "tool": "write",
+      "callID": "call_function_8kjo34v367a6_1",
+      "state": {
+        "status": "completed",
+        "input": {
+          "content": "End-to-end test passed!",
+          "filePath": "/tmp/test_e2e.txt"
+        },
+        "output": "Wrote file successfully.",
+        "metadata": {
+          "diagnostics": {},
+          "filepath": "/tmp/test_e2e.txt",
+          "exists": false,
+          "truncated": false
+        },
+        "title": "tmp/test_e2e.txt",
+        "time": {
+          "start": 1777651929913,
+          "end": 1777651929925
+        }
+      },
+      "id": "prt_de44fd328002Vo6aus89oh7SIj",
+      "sessionID": "ses_21bb03a40ffeZJ3y1E5veS4QEs",
+      "messageID": "msg_de44fc716001OsoozObtQFz561"
+    },
+    {
+      "type": "tool",
+      "tool": "read",
+      "callID": "call_function_8ek71yybftaf_1",
+      "state": {
+        "status": "completed",
+        "input": {
+          "filePath": "/tmp/test_e2e.txt"
+        },
+        "output": "<path>/tmp/test_e2e.txt</path>\n<type>file</type>\n<content>\n1: End-to-end test passed!\n\n(End of file - total 1 lines)\n</content>",
+        "metadata": {
+          "preview": "End-to-end test passed!",
+          "truncated": false,
+          "loaded": []
+        },
+        "title": "tmp/test_e2e.txt",
+        "time": {
+          "start": 1777651931248,
+          "end": 1777651931253
+        }
+      },
+      "id": "prt_de44fd867002sSE1MZryHqp9DM",
+      "sessionID": "ses_21bb03a40ffeZJ3y1E5veS4QEs",
+      "messageID": "msg_de44fd34c00183VoKeD30FEIBr"
+    }
+  ]
+}

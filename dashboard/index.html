@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 项目追踪总控台</title>
+  <link rel="stylesheet" href="styles.css?v=20260501-control-plane">
+</head>
+<body>
+  <main class="cabinet">
+    <section class="hero pixel-panel">
+      <div>
+        <p class="eyebrow">本地项目追踪游戏厅</p>
+        <h1>项目追踪总控台</h1>
+        <p class="subtitle">只看你真正需要管的事：现在谁在忙、哪里卡住、是否需要你拍板、下一步该体验还是继续开发。</p>
+      </div>
+      <div class="score-card" aria-label="工作流摘要">
+        <span>项目事项</span>
+        <strong id="work-item-count">--</strong>
+        <small id="latest-work-item">正在读取项目状态</small>
+      </div>
+    </section>
+
+    <section class="ticker pixel-panel" aria-live="polite">
+      <span class="blink">状态</span>
+      <p id="ticker-text">还没读到项目状态。启动本地看板服务后，这里会显示真实进度。</p>
+    </section>
+
+    <section class="project-toolbar pixel-panel" aria-label="管控项目切换">
+      <div>
+        <p class="eyebrow">当前管控项目</p>
+        <h2 id="active-project-name">正在读取项目</h2>
+        <p id="active-project-path">同一个控制台可切换多个本地项目，不再为每个项目单独开发看板。</p>
+      </div>
+      <div class="project-controls">
+        <label>切换项目
+          <select id="project-select"></select>
+        </label>
+        <button id="project-refresh" type="button">刷新当前项目</button>
+      </div>
+      <details class="project-register">
+        <summary>接入另一个本地项目</summary>
+        <div class="project-register-grid">
+          <label>项目名称
+            <input id="project-register-name" type="text" placeholder="例如：Jerry AI CFD">
+          </label>
+          <label>本地路径
+            <input id="project-register-path" type="text" placeholder="/Users/.../target-repo">
+          </label>
+          <label>GitHub repo slug
+            <input id="project-register-slug" type="text" placeholder="owner/repo，可选">
+          </label>
+          <label>Linear team key
+            <input id="project-register-linear" type="text" placeholder="例如：JER，可选">
+          </label>
+          <label>默认分支
+            <input id="project-register-branch" type="text" value="main">
+          </label>
+          <label>远端名
+            <input id="project-register-remote" type="text" value="origin">
+          </label>
+        </div>
+        <button id="project-register-button" type="button">接入并切换</button>
+        <p id="project-register-result" class="feedback-result">只保存本机项目配置；不会写入外部系统。</p>
+      </details>
+    </section>
+
+    <section class="project-understanding pixel-panel" aria-label="项目通俗翻译官">
+      <div>
+        <p class="eyebrow">项目通俗翻译官</p>
+        <h2>这项目现在到底在干什么</h2>
+      </div>
+      <div class="understanding-grid">
+        <article>
+          <span>项目目标</span>
+          <p id="project-goal">正在读取。</p>
+        </article>
+        <article>
+          <span>当前阶段</span>
+          <p id="project-phase">正在读取。</p>
+        </article>
+        <article>
+          <span>正在发生</span>
+          <p id="project-happening">正在读取。</p>
+        </article>
+        <article>
+          <span>为什么重要</span>
+          <p id="project-why">正在读取。</p>
+        </article>
+        <article class="decision-card">
+          <span>你现在只需要决定</span>
+          <p id="project-decision">正在判断。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide pixel-panel" aria-label="新手读图指南">
+      <div>
+        <h2>先看这里</h2>
+        <p id="user-guide">绿色代表可以继续，红色代表先处理，黄色代表正在等人或等证据。</p>
+      </div>
+      <div class="legend" aria-label="状态颜色说明">
+        <span class="legend-item ready">绿色：可继续</span>
+        <span class="legend-item active">蓝色：正在干活</span>
+        <span class="legend-item waiting">黄色：等待中</span>
+        <span class="legend-item blocked">红色：先处理</span>
+      </div>
+    </section>
+
+    <section class="liaison-grid">
+      <article class="pixel-panel liaison-brief">
+        <h2>项目转述员播报</h2>
+        <p id="liaison-headline" class="brief-headline">正在整理项目情况。</p>
+        <div class="brief-columns">
+          <div>
+            <h3>现在能做什么</h3>
+            <ul id="can-do-list"></ul>
+          </div>
+          <div>
+            <h3>现在还不能做什么</h3>
+            <ul id="cannot-do-list"></ul>
+          </div>
+          <div>
+            <h3>正在优化什么</h3>
+            <ul id="improving-list"></ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="pixel-panel human-action-panel">
+        <h2>是否需要你介入</h2>
+        <strong id="human-action-title">正在判断</strong>
+        <p id="human-action-reason">你只需要管方向、取舍、是否继续，不需要审计底层代码。</p>
+        <p id="human-action-ask" class="human-ask">如果请求不清晰，系统会先进入计划讨论。</p>
+      </article>
+
+      <form id="feedback-form" class="pixel-panel feedback-panel">
+        <h2>给项目转述员留言</h2>
+        <p>把你的方向、疑问或下一步要求写在这里。它会先转成“需要先讨论计划”或“可以直接开发”的本地反馈单。</p>
+        <textarea id="feedback-text" minlength="2" placeholder="例如：把看板改成我能一眼看懂哪些地方需要我拍板；不要显示代码细节。"></textarea>
+        <div class="feedback-controls">
+          <label>反馈类型
+            <select id="feedback-intent">
+              <option value="general">一般调整</option>
+              <option value="strategy">方向/定位讨论</option>
+              <option value="delivery">交付说明/怎么使用</option>
+            </select>
+          </label>
+          <label>处理方式
+            <select id="feedback-urgency">
+              <option value="normal">正常进入流程</option>
+              <option value="urgent">优先处理</option>
+              <option value="park">先搁置记录</option>
+            </select>
+          </label>
+        </div>
+        <button id="feedback-submit" type="submit">交给项目转述员</button>
+        <p id="feedback-result" class="feedback-result">提交后会立刻出现在“我的反馈处理台”，不会静默消失。</p>
+      </form>
+    </section>
+
+    <details class="feedback-workbench pixel-panel collapsible-panel" aria-label="我的反馈处理台">
+      <summary>
+        <span>打开我的反馈处理台</span>
+        <span id="feedback-count" class="status-chip WAITING">等待反馈</span>
+      </summary>
+      <div class="feedback-workbench-head">
+        <div>
+          <p class="eyebrow">你的输入会在这里排队</p>
+          <h2>我的反馈处理台</h2>
+          <p>这里显示：系统是否收到你的意见、转译成了什么、是否能启动 Codex、当前有没有卡住。</p>
+        </div>
+      </div>
+      <div id="feedback-queue" class="feedback-queue"></div>
+    </details>
+
+    <section class="pixel-panel" aria-label="自动主线状态">
+      <div class="delivery-head">
+        <div>
+          <h2>自动主线状态</h2>
+          <p id="automation-headline">还没有启动单仓库自动主线。</p>
+        </div>
+        <span id="automation-status" class="status-chip WAITING">未启动</span>
+      </div>
+      <p id="automation-detail">Linear -> Symphony -> Codex -> GitHub -> Quality Gate -> Linear proof 的最新状态会显示在这里。</p>
+      <p id="automation-next" class="human-ask">先通过 CLI 触发 `auto_mainline discover` 或 `auto_mainline run`。</p>
+    </section>
+
+    <section class="pixel-panel" aria-label="自动主线控制台">
+      <div class="delivery-head">
+        <div>
+          <h2>自动主线控制台</h2>
+          <p id="mainline-control-headline">你主要只需要做三类决定：发车、失败后怎么处理、最终是否继续交付或合并。</p>
+        </div>
+        <span id="mainline-control-gate" class="status-chip WAITING">等待主线</span>
+      </div>
+      <div class="delivery-grid">
+        <div>
+          <h3>当前 issue / run</h3>
+          <p id="mainline-control-run">还没有自动主线运行。</p>
+        </div>
+        <div>
+          <h3>PR / 质量门 / Linear</h3>
+          <p id="mainline-control-proof">等待第一条自动主线产出。</p>
+        </div>
+        <div>
+          <h3>为什么停下</h3>
+          <p id="mainline-control-why">当前没有需要你处理的自动主线停机点。</p>
+        </div>
+        <div>
+          <h3>结果入口</h3>
+          <p id="mainline-control-entry">自动主线开始后，这里会提示你去看 PR、质量门或 Linear proof。</p>
+        </div>
+      </div>
+      <div class="feedback-controls">
+        <label>手动启动 issue
+          <input id="mainline-issue" type="text" placeholder="例如：JER-123">
+        </label>
+      </div>
+      <div class="feedback-actions" id="mainline-actions">
+        <button type="button" data-mainline-action="run">启动</button>
+        <button type="button" data-mainline-action="pause">暂停</button>
+        <button type="button" data-mainline-action="resume">恢复</button>
+        <button type="button" data-mainline-action="retry">重试</button>
+        <button type="button" data-mainline-action="cancel">取消</button>
+      </div>
+      <p id="mainline-control-result" class="feedback-result">所有控制按钮都需要你显式确认；不会自动 merge。</p>
+    </section>
+
+    <section class="board-grid" id="workers" aria-label="工作流工人"></section>
+
+    <details class="pixel-panel collapsible-panel" aria-label="隐藏工人">
+      <summary>
+        <span>查看本项目未调用的工人</span>
+        <span id="inactive-worker-count" class="status-chip WAITING">0 个隐藏</span>
+      </summary>
+      <div id="inactive-workers" class="inactive-workers"></div>
+    </details>
+
+    <details class="delivery-panel pixel-panel collapsible-panel" aria-label="交付播报">
+      <summary>
+        <span>打开交付播报</span>
+        <span id="delivery-status" class="status-chip WAITING">等待</span>
+      </summary>
+      <div class="delivery-head">
+        <div>
+          <h2>交付播报</h2>
+          <p id="delivery-headline">还没有读取到本次交付说明。</p>
+        </div>
+      </div>
+      <div class="delivery-grid">
+        <div>
+          <h3>这次实现了什么</h3>
+          <ul id="delivery-implemented"></ul>
+        </div>
+        <div>
+          <h3>现在还不能做什么</h3>
+          <ul id="delivery-limitations"></ul>
+        </div>
+        <div>
+          <h3>怎么体验</h3>
+          <ul id="delivery-experience"></ul>
+        </div>
+        <div>
+          <h3>需要你决定什么</h3>
+          <ul id="delivery-decision"></ul>
+        </div>
+      </div>
+    </details>
+
+    <details class="pixel-panel collapsible-panel evidence-drawer" aria-label="证据入口">
+      <summary>
+        <span>打开证据入口：项目动态 / 交付材料 / 外部工具状态</span>
+        <span class="status-chip WAITING">按需查看</span>
+      </summary>
+      <section class="lower-grid">
+        <article class="pixel-panel">
+          <h2>项目动态</h2>
+          <div id="event-log" class="event-log"></div>
+        </article>
+        <article class="pixel-panel">
+          <h2>交付材料</h2>
+          <div id="artifact-map" class="artifact-map"></div>
+        </article>
+        <article class="pixel-panel connector-panel">
+          <h2>外部工具状态</h2>
+          <div id="connector-board" class="connector-board"></div>
+        </article>
+      </section>
+    </details>
+
+    <footer class="footer-note">
+      默认仍是本地优先。只有在显式确认 `--confirm-write` 或 `LIVE_WRITE=1` 时，才允许最小必要的 Linear/GitHub 写入；不会自动 merge、不会自动删除，也不会触发 n8n webhook。
+    </footer>
+  </main>
+  <script src="app.js?v=20260501-control-plane"></script>
+</body>
+</html>

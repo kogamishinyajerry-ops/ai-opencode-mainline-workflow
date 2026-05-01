@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+quality_gate_report.md
+dashboard/state.json
+dashboard/integrations.json
+dashboard/projects.local.json
+dashboard/active-project.json
+.DS_Store
+artifacts/
+review_pack.md
+pr_draft.md
+archive_summary.md

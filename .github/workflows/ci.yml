@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  local-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Run automated quality gate
+        run: python scripts/run_quality_gate.py --report quality_gate_report.md
+
+      - name: Generate local worker dashboard state
+        run: |
+          python scripts/check_integrations.py --skip-network --output dashboard/integrations.json
+          python scripts/generate_worker_status.py --repo . --output dashboard/state.json
+
+      - name: Upload quality gate report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: quality-gate-report
+          path: |
+            quality_gate_report.md
+            dashboard/state.json
+            dashboard/integrations.json

@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "sessionID": "ses_21bb03a40ffeZJ3y1E5veS4QEs",
+  "timestamp": "2026-05-01T16:12:11.263Z",
+  "tokens": {
+    "input": 131,
+    "output": 120,
+    "reasoning": 0,
+    "cacheRead": 28754,
+    "cacheWrite": 8319
+  },
+  "files": [],
+  "tools": [
+    {
+      "name": "write",
+      "count": 1,
+      "successCount": 1,
+      "failCount": 0
+    },
+    {
+      "name": "read",
+      "count": 1,
+      "successCount": 1,
+      "failCount": 0
+    }
+  ],
+  "acpm": {
+    "activePreset": null,
+    "allowCount": 4,
+    "denyCount": 0,
+    "sanitizeCount": 0,
+    "deniedByCategory": {},
+    "folderAccessDistribution": {
+      "denied": 0,
+      "read-only": 0,
+      "read-write": 0
+    },
+    "toolCategoryStatus": []
+  }
+}
